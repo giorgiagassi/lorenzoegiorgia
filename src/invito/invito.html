@@ -1,0 +1,27 @@
+<div class="full-screen-envelope">
+  <div #envelope class="envelope-full" (click)="openEnvelope()">
+    <!-- Lembo SINISTRO -->
+    <div #leftFlap class="flap left closed"></div>
+
+    <!-- CENTRO: Logo + Sigillo -->
+    <div class="center-seal">
+      <img src="LG.png" class="logo-main" />
+      <div #waxSeal class="wax-seal-center">
+        <img src="LG.png" class="seal-logo" />
+      </div>
+    </div>
+
+    <!-- Lembo DESTRO -->
+    <div #rightFlap class="flap right closed"></div>
+  </div>
+
+  <!-- CONTENUTO invariato -->
+  <div #content class="content-full">
+    <img #photo src="1.jpg" class="photo-fullscreen" />
+    <div class="texts-full">
+      <h1 #saveDate>Save the date</h1>
+      <h2 #date>25/09/2027</h2>
+      <h3 #names>Lorenzo e Giorgia</h3>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.full-screen-envelope {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ✅ busta sopra al contenuto */
+.envelope-full{
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.logo-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-main {
+  width: min(35vw, 300px);
+  height: min(35vw, 300px);
+  opacity: 0.15;
+  filter: drop-shadow(0 8px 25px rgba(0,0,0,0.2));
+}
+/* LEMBI */
+/* LEMBI - devono arrivare al centro */
+.flap{
+  position: absolute;
+  top: 50%;
+  height: 70vh;
+  width: 52vw;                 /* ✅ più larghi = coprono il centro */
+  transform-style: preserve-3d;
+  background: linear-gradient(135deg, #f2e6d6 0%, #e8d5c2 100%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 3px 10px rgba(255,255,255,0.8);
+}
+
+.flap.left{
+  left: 0;
+  border-radius: 0 40px 40px 0;
+  transform-origin: right center;
+}
+
+.flap.right{
+  right: 0;
+  border-radius: 40px 0 0 40px;
+  transform-origin: left center;
+}
+
+/* ✅ CHIUSO: le estremità puntano al centro */
+.flap.left.closed{
+  transform: translateY(-50%) rotateY(28deg);
+}
+.flap.right.closed{
+  transform: translateY(-50%) rotateY(-28deg);
+}
+
+/* CENTRO (logo + sigillo) sempre al centro e sopra i lembi */
+.center-seal{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;                 /* sopra i lembi */
+  pointer-events: none;
+}
+
+/* logo centrale */
+.logo-main{
+  width: min(28vw, 250px);
+  height: min(28vw, 250px);
+  opacity: 0.2;
+  margin-bottom: 3vh;
+}
+
+
+/* sigillo al centro */
+.wax-seal-center{
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(ellipse at 25% 25%, #d32f2f 0%, #b71c1c 60%, #8b1a1a 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 20px 50px rgba(183, 28, 28, 0.6),
+    inset 0 5px 15px rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seal-logo{
+  width: 60px;
+  height: 60px;
+  filter: brightness(1.25) drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+
+/* SIGILLO */
+.wax-seal {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(ellipse at 25% 25%, #d32f2f 0%, #b71c1c 60%, #8b1a1a 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 15px 40px rgba(183, 28, 28, 0.5),
+    inset 0 4px 12px rgba(255,255,255,0.3);
+  z-index: 4;
+}
+
+.seal-logo {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  filter: brightness(1.2) drop-shadow(0 3px 8px rgba(0,0,0,0.4));
+}
+
+/* CONTENUTO FULLSCREEN (uguale al tuo) */
+/* ✅ contenuto sotto e nascosto */
+.content-full{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo-fullscreen{
+  width: 90vw;
+  height: 70vh;
+  object-fit: cover;
+  border-radius: 30px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+}
+
+.texts-full{
+  position: absolute;
+  bottom: 15vh;
+  text-align: center;
+  color: white;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.9);
+  z-index: 10;
+}
+
+.texts-full h1 {
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 400;
+  letter-spacing: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.texts-full h2 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 300;
+  margin-bottom: 0.3rem;
+}
+
+.texts-full h3 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 300;
+}
